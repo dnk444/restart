@@ -68,7 +68,7 @@ export default function ForWho() {
               maxWidth: '520px',
             }}
           >
-            Pentru cine este construit RestartSchool
+            Pentru cine este construit RestartSchool?
           </h2>
         </motion.div>
 

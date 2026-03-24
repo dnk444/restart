@@ -67,7 +67,7 @@ export default function Benefits() {
               maxWidth: '520px',
             }}
           >
-            Ce câștigi concret prin RestartSchool
+            Ce câștigi concret prin RestartSchool?
           </h2>
         </motion.div>
 

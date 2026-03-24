@@ -36,7 +36,7 @@ export default function About() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="overline mb-5">Ce este RestartSchool</p>
+            <p className="overline mb-5">Ce este RestartSchool?</p>
             <h2
               className="font-heading font-bold text-white mb-6"
               style={{
