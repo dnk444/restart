@@ -21,7 +21,7 @@ const PILLARS = [
 
 export default function About() {
   return (
-    <section id="despre" className="relative z-10 pt-20 pb-4 md:pt-4 md:pb-4 px-6 md:px-12 lg:px-20">
+    <section id="despre" className="relative z-10 pt-20 pb-4 md:pt-4 md:pb-4 px-6 md:px-12 lg:px-20 bg-[#f8fafc]">
       <div className="max-w-7xl mx-auto">
 
         <div className="section-divider mb-14" />
@@ -38,7 +38,7 @@ export default function About() {
           >
             <p className="overline mb-5">Ce este RestartSchool?</p>
             <h2
-              className="font-heading font-bold text-white mb-6"
+              className="font-heading font-bold text-[#0f172a] mb-6"
               style={{
                 fontSize: 'clamp(1.9rem, 3.4vw, 2.8rem)',
                 lineHeight: 1.12,
@@ -46,7 +46,7 @@ export default function About() {
               }}
             >
               O platformă educațională construită pentru{' '}
-              <span className="text-teal" style={{ textShadow: '0 0 28px rgba(0,198,189,0.28)' }}>
+              <span className="text-teal">
                 rezultate practice
               </span>
             </h2>
@@ -55,7 +55,7 @@ export default function About() {
               style={{
                 fontSize: '1.02rem',
                 lineHeight: 1.75,
-                color: 'rgba(255,255,255,0.46)',
+                color: '#475569',
                 maxWidth: '480px',
               }}
             >
@@ -78,7 +78,7 @@ export default function About() {
                     alignItems: 'flex-start',
                     gap: 16,
                     padding: '16px 0',
-                    borderTop: '1px solid rgba(255,255,255,0.07)',
+                    borderTop: '1px solid rgba(0,0,0,0.08)',
                   }}
                 >
                   <span
@@ -86,7 +86,7 @@ export default function About() {
                       fontFamily: 'Source Sans 3',
                       fontSize: '0.64rem',
                       fontWeight: 500,
-                      color: 'rgba(0,198,189,0.50)',
+                      color: 'rgba(0,198,189,0.70)',
                       letterSpacing: '0.08em',
                       paddingTop: 3,
                       flexShrink: 0,
@@ -97,14 +97,14 @@ export default function About() {
                   </span>
                   <div>
                     <p
-                      className="font-heading font-semibold text-white"
+                      className="font-heading font-semibold text-[#0f172a]"
                       style={{ fontSize: '0.96rem', letterSpacing: '-0.02em', marginBottom: 4 }}
                     >
                       {p.label}
                     </p>
                     <p
                       className="font-body"
-                      style={{ fontSize: '0.88rem', lineHeight: 1.68, color: 'rgba(255,255,255,0.40)' }}
+                      style={{ fontSize: '0.88rem', lineHeight: 1.68, color: '#475569' }}
                     >
                       {p.desc}
                     </p>

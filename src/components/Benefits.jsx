@@ -44,7 +44,7 @@ const BENEFITS = [
 
 export default function Benefits() {
   return (
-    <section id="beneficii" className="relative z-10 py-20 md:py-28 px-6 md:px-12 lg:px-20">
+    <section id="beneficii" className="relative z-10 py-20 md:py-28 px-6 md:px-12 lg:px-20 bg-white">
       <div className="max-w-7xl mx-auto">
 
         <div className="section-divider mb-14" />
@@ -59,7 +59,7 @@ export default function Benefits() {
         >
           <p className="overline mb-4">Beneficii</p>
           <h2
-            className="font-heading font-bold text-white"
+            className="font-heading font-bold text-[#0f172a]"
             style={{
               fontSize: 'clamp(1.9rem, 3.4vw, 2.8rem)',
               lineHeight: 1.12,
@@ -87,8 +87,8 @@ export default function Benefits() {
               <div
                 className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{
-                  background: 'rgba(0,198,189,0.07)',
-                  border: '1px solid rgba(0,198,189,0.13)',
+                  background: 'rgba(0,198,189,0.08)',
+                  border: '1px solid rgba(0,198,189,0.14)',
                   color: '#00c6bd',
                 }}
               >
@@ -97,14 +97,14 @@ export default function Benefits() {
 
               <div>
                 <h3
-                  className="font-heading font-semibold text-white mb-2"
+                  className="font-heading font-semibold text-[#0f172a] mb-2"
                   style={{ fontSize: '0.92rem', letterSpacing: '-0.015em', lineHeight: 1.35 }}
                 >
                   {b.title}
                 </h3>
                 <p
                   className="font-body"
-                  style={{ fontSize: '0.85rem', lineHeight: 1.70, color: 'rgba(255,255,255,0.40)' }}
+                  style={{ fontSize: '0.85rem', lineHeight: 1.70, color: '#475569' }}
                 >
                   {b.desc}
                 </p>

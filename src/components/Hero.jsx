@@ -13,14 +13,14 @@ const HERO_LEARNING_PATH_SCALE = 1.2
 
 export default function Hero() {
   return (
-    <section className="relative z-10 flex items-center pt-10 pb-28 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <section className="relative z-10 flex items-center pt-10 pb-28 px-6 md:px-12 lg:px-20 overflow-hidden bg-white">
 
-      {/* Bottom teal glow gradient */}
+      {/* Subtle bottom teal hint */}
       <div
         className="absolute bottom-0 left-0 right-0 pointer-events-none"
         style={{
-          height: 280,
-          background: 'linear-gradient(to top, rgba(0,198,189,0.13) 0%, rgba(0,198,189,0.05) 40%, transparent 100%)',
+          height: 180,
+          background: 'linear-gradient(to top, rgba(0,198,189,0.04) 0%, transparent 100%)',
         }}
         aria-hidden="true"
       />
@@ -38,7 +38,7 @@ export default function Hero() {
           {/* H1 */}
           <motion.h1
             variants={item}
-            className="font-heading font-bold text-white mb-7"
+            className="font-heading font-bold text-[#0f172a] mb-7"
             style={{
               fontSize: 'clamp(3.2rem, 6.5vw, 5.8rem)',
               lineHeight: 1.04,
@@ -47,10 +47,7 @@ export default function Hero() {
           >
             Învață să fii<br />
             eficient cu{' '}
-            <span
-              className="text-teal"
-              style={{ textShadow: '0 0 48px rgba(0,198,189,0.38)' }}
-            >
+            <span className="text-teal">
               AI
             </span>
           </motion.h1>
@@ -62,7 +59,7 @@ export default function Hero() {
             style={{
               fontSize: '1.05rem',
               lineHeight: 1.75,
-              color: 'rgba(255,255,255,0.45)',
+              color: '#475569',
               maxWidth: '440px',
             }}
           >
@@ -80,18 +77,18 @@ export default function Hero() {
                 fontSize: '0.88rem',
                 padding: '13px 26px',
                 background: '#00c6bd',
-                color: '#080f1c',
-                boxShadow: '0 0 32px rgba(0,198,189,0.20)',
+                color: '#ffffff',
+                boxShadow: '0 4px 20px rgba(0,198,189,0.28)',
                 letterSpacing: '-0.01em',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.background = '#00d4cb'
-                e.currentTarget.style.boxShadow = '0 0 44px rgba(0,198,189,0.32)'
+                e.currentTarget.style.background = '#00b3ab'
+                e.currentTarget.style.boxShadow = '0 6px 28px rgba(0,198,189,0.36)'
                 e.currentTarget.style.transform = 'translateY(-1px)'
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.background = '#00c6bd'
-                e.currentTarget.style.boxShadow = '0 0 32px rgba(0,198,189,0.20)'
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,198,189,0.28)'
                 e.currentTarget.style.transform = 'translateY(0)'
               }}
             >
@@ -105,7 +102,7 @@ export default function Hero() {
               className="font-body"
               style={{
                 fontSize: '0.76rem',
-                color: 'rgba(255,255,255,0.24)',
+                color: '#94a3b8',
                 letterSpacing: '0.06em',
               }}
             >

@@ -73,36 +73,36 @@ const collageCards = [
 
 const accentStyles = {
   neutral: {
-    border: 'rgba(255,255,255,0.10)',
-    glow: 'rgba(255,255,255,0.03)',
-    highlight: 'rgba(255,255,255,0.06)',
-    pillBackground: 'rgba(8,15,28,0.44)',
-    pillBorder: 'rgba(255,255,255,0.10)',
-    pillColor: 'rgba(255,255,255,0.70)',
+    border: 'rgba(0,0,0,0.12)',
+    glow: 'transparent',
+    highlight: 'rgba(255,255,255,0.08)',
+    pillBackground: 'rgba(0,0,0,0.50)',
+    pillBorder: 'rgba(255,255,255,0.18)',
+    pillColor: 'rgba(255,255,255,0.88)',
   },
   teal: {
-    border: 'rgba(0,198,189,0.18)',
-    glow: 'rgba(0,198,189,0.12)',
-    highlight: 'rgba(0,198,189,0.10)',
-    pillBackground: 'rgba(0,198,189,0.12)',
-    pillBorder: 'rgba(0,198,189,0.22)',
-    pillColor: '#97f5ef',
+    border: 'rgba(0,198,189,0.30)',
+    glow: 'rgba(0,198,189,0.08)',
+    highlight: 'rgba(0,198,189,0.12)',
+    pillBackground: 'rgba(0,198,189,0.18)',
+    pillBorder: 'rgba(0,198,189,0.32)',
+    pillColor: '#00c6bd',
   },
   ai: {
-    border: 'rgba(0,198,189,0.24)',
-    glow: 'rgba(0,198,189,0.18)',
+    border: 'rgba(0,198,189,0.35)',
+    glow: 'rgba(0,198,189,0.10)',
     highlight: 'rgba(0,198,189,0.16)',
-    pillBackground: 'rgba(0,198,189,0.16)',
-    pillBorder: 'rgba(0,198,189,0.26)',
-    pillColor: '#cbfffc',
+    pillBackground: 'rgba(0,198,189,0.20)',
+    pillBorder: 'rgba(0,198,189,0.38)',
+    pillColor: '#00a89f',
   },
   rose: {
-    border: 'rgba(255,87,87,0.16)',
-    glow: 'rgba(255,87,87,0.10)',
+    border: 'rgba(255,87,87,0.22)',
+    glow: 'rgba(255,87,87,0.06)',
     highlight: 'rgba(255,87,87,0.10)',
-    pillBackground: 'rgba(255,87,87,0.12)',
-    pillBorder: 'rgba(255,87,87,0.18)',
-    pillColor: '#ffc6c6',
+    pillBackground: 'rgba(255,87,87,0.14)',
+    pillBorder: 'rgba(255,87,87,0.24)',
+    pillColor: '#e05555',
   },
 }
 
@@ -135,11 +135,10 @@ function CollageCard({ card }) {
         className="group relative h-full w-full overflow-hidden rounded-[26px]"
         style={{
           border: `1px solid ${accent.border}`,
-          background: 'linear-gradient(145deg, rgba(14,27,46,0.90) 0%, rgba(9,16,32,0.98) 100%)',
+          background: '#f1f5f9',
           boxShadow: [
-            '0 22px 58px rgba(0,0,0,0.42)',
-            `0 0 24px ${accent.glow}`,
-            'inset 0 1px 0 rgba(255,255,255,0.05)',
+            '0 8px 32px rgba(0,0,0,0.12)',
+            `0 0 20px ${accent.glow}`,
           ].join(', '),
         }}
       >
@@ -153,8 +152,8 @@ function CollageCard({ card }) {
             style={{
               objectPosition: card.objectPosition,
               filter: card.accent === 'ai'
-                ? 'brightness(0.70) saturate(0.92) contrast(1.06)'
-                : 'brightness(0.75) saturate(0.90) contrast(1.03)',
+                ? 'brightness(0.68) saturate(0.90) contrast(1.06)'
+                : 'brightness(0.72) saturate(0.88) contrast(1.03)',
             }}
           />
 
@@ -162,12 +161,12 @@ function CollageCard({ card }) {
             className="absolute inset-0"
             style={{
               background: [
-                'linear-gradient(180deg, rgba(8,15,28,0.06) 0%, rgba(8,15,28,0.16) 38%, rgba(8,15,28,0.74) 100%)',
+                'linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.12) 38%, rgba(0,0,0,0.70) 100%)',
                 card.accent === 'ai'
-                  ? 'linear-gradient(135deg, rgba(0,198,189,0.18) 0%, transparent 48%, rgba(8,15,28,0.18) 100%)'
+                  ? 'linear-gradient(135deg, rgba(0,198,189,0.14) 0%, transparent 48%, rgba(0,0,0,0.14) 100%)'
                   : card.accent === 'rose'
-                    ? 'linear-gradient(135deg, rgba(255,87,87,0.10) 0%, transparent 38%, rgba(8,15,28,0.16) 100%)'
-                    : 'linear-gradient(135deg, rgba(33,48,76,0.12) 0%, transparent 42%, rgba(8,15,28,0.14) 100%)',
+                    ? 'linear-gradient(135deg, rgba(255,87,87,0.08) 0%, transparent 38%, rgba(0,0,0,0.12) 100%)'
+                    : 'linear-gradient(135deg, rgba(0,0,0,0.06) 0%, transparent 42%, rgba(0,0,0,0.10) 100%)',
               ].join(', '),
             }}
           />
@@ -202,7 +201,7 @@ function CollageCard({ card }) {
               style={{
                 fontSize: 'clamp(0.9rem, 1.25vw, 1.02rem)',
                 letterSpacing: '-0.02em',
-                textShadow: '0 4px 20px rgba(0,0,0,0.45)',
+                textShadow: '0 2px 12px rgba(0,0,0,0.40)',
               }}
             >
               {card.caption}
@@ -218,7 +217,7 @@ export default function LearningShowcaseSection() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="cum-inveti" className="relative z-10 pt-24 pb-24 md:pt-4 md:pb-4 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <section id="cum-inveti" className="relative z-10 pt-24 pb-24 md:pt-4 md:pb-4 px-6 md:px-12 lg:px-20 overflow-hidden bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="section-divider mb-16" />
 
@@ -232,7 +231,7 @@ export default function LearningShowcaseSection() {
           >
             <p className="overline mb-4">Experiența de învățare</p>
             <h2
-              className="font-heading font-bold text-white"
+              className="font-heading font-bold text-[#0f172a]"
               style={{
                 fontSize: 'clamp(2rem, 3.6vw, 3rem)',
                 lineHeight: 1.1,
@@ -248,7 +247,7 @@ export default function LearningShowcaseSection() {
               style={{
                 fontSize: '1rem',
                 lineHeight: 1.8,
-                color: 'rgba(255,255,255,0.44)',
+                color: '#475569',
                 maxWidth: '32rem',
               }}
             >
@@ -267,16 +266,13 @@ export default function LearningShowcaseSection() {
                 >
                   <span
                     className="h-2 w-2 flex-shrink-0 rounded-full"
-                    style={{
-                      background: '#00c6bd',
-                      boxShadow: '0 0 12px rgba(0,198,189,0.78)',
-                    }}
+                    style={{ background: '#00c6bd' }}
                   />
                   <span
                     className="font-body"
                     style={{
                       fontSize: '0.95rem',
-                      color: 'rgba(255,255,255,0.66)',
+                      color: '#475569',
                       letterSpacing: '-0.01em',
                     }}
                   >
@@ -303,20 +299,19 @@ export default function LearningShowcaseSection() {
               }
               className="absolute inset-[8%_6%_8%_10%] rounded-[34px]"
               style={{
-                border: '1px solid rgba(255,255,255,0.05)',
-                background: 'linear-gradient(145deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
+                border: '1px solid rgba(0,0,0,0.06)',
+                background: 'rgba(248,250,252,0.6)',
               }}
             />
 
             <div
               className="pointer-events-none absolute left-[18%] top-[12%] h-[52%] w-[56%] rounded-full blur-3xl"
-              style={{ background: 'rgba(0,198,189,0.07)' }}
+              style={{ background: 'rgba(0,198,189,0.05)' }}
             />
 
             <div
               className="pointer-events-none absolute right-[12%] top-[10%] h-[28%] w-[28%] rounded-full blur-3xl"
-              style={{ background: 'rgba(33,48,76,0.32)' }}
+              style={{ background: 'rgba(0,198,189,0.04)' }}
             />
 
             {collageCards.map(card => (

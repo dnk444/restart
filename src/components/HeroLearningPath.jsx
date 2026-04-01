@@ -48,8 +48,8 @@ function TravelDot({ startX, startY, endX, endY, delay }) {
       fill="#00c6bd"
       style={{
         filter: [
-          'drop-shadow(0 0 5px rgba(0,198,189,0.90))',
-          'drop-shadow(0 0 10px rgba(0,198,189,0.45))',
+          'drop-shadow(0 0 3px rgba(0,198,189,0.70))',
+          'drop-shadow(0 0 6px rgba(0,198,189,0.35))',
         ].join(' '),
       }}
       animate={
@@ -87,22 +87,20 @@ function NodeCard({ icon, label, sublabel, teal, dir, delay, style }) {
       style={{
         position: 'absolute',
         borderRadius: 10,
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
         ...style,
       }}
     >
       {isH ? (
         /* Top / bottom cards — row layout */
         <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '0 12px', height: '100%' }}>
-          <div style={{ color: teal ? '#00c6bd' : 'rgba(255,255,255,0.48)', flexShrink: 0 }}>
+          <div style={{ color: teal ? '#00c6bd' : '#64748b', flexShrink: 0 }}>
             {icon}
           </div>
           <div>
-            <p style={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '0.72rem', color: 'rgba(255,255,255,0.86)', lineHeight: 1, marginBottom: 3 }}>
+            <p style={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '0.72rem', color: '#0f172a', lineHeight: 1, marginBottom: 3 }}>
               {label}
             </p>
-            <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.61rem', color: teal ? 'rgba(0,198,189,0.60)' : 'rgba(255,255,255,0.30)', lineHeight: 1 }}>
+            <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.61rem', color: teal ? 'rgba(0,198,189,0.75)' : '#64748b', lineHeight: 1 }}>
               {sublabel}
             </p>
           </div>
@@ -110,14 +108,14 @@ function NodeCard({ icon, label, sublabel, teal, dir, delay, style }) {
       ) : (
         /* Left / right cards — column layout */
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '8px 0', height: '100%' }}>
-          <div style={{ color: teal ? '#00c6bd' : 'rgba(255,255,255,0.48)' }}>
+          <div style={{ color: teal ? '#00c6bd' : '#64748b' }}>
             {icon}
           </div>
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '0.66rem', color: 'rgba(255,255,255,0.82)', lineHeight: 1, marginBottom: 2 }}>
+            <p style={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '0.66rem', color: '#0f172a', lineHeight: 1, marginBottom: 2 }}>
               {label}
             </p>
-            <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.58rem', color: teal ? 'rgba(0,198,189,0.55)' : 'rgba(255,255,255,0.28)', lineHeight: 1 }}>
+            <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.58rem', color: teal ? 'rgba(0,198,189,0.72)' : '#64748b', lineHeight: 1 }}>
               {sublabel}
             </p>
           </div>
@@ -136,24 +134,16 @@ export default function HeroLearningPath({ scale = 1 }) {
   const CX = 150, CY = 188, CR = 29
 
   // Card bounds [left, top, width, height]
-  // TOP  = Practice (input)   — neutral style
-  // LFT  = Lesson   (input)   — neutral style
-  // RGT  = AI Tool  (output)  — teal style
-  // BOT  = Result   (output)  — teal style
   const TOP = [96,  28, 108, 50]
   const BOT = [96, 292, 108, 50]
   const LFT = [0,  159,  74, 58]
   const RGT = [226, 159,  74, 58]
 
   // Line segments — from core edge to nearest card edge
-  //   topLine:  core top   → top card bottom
-  //   botLine:  core bottom→ bot card top
-  //   lftLine:  core left  → lft card right
-  //   rgtLine:  core right → rgt card left
-  const topLine = { x1: CX, y1: CY - CR, x2: CX, y2: TOP[1] + TOP[3] }  // 159 → 78, len=81
-  const botLine = { x1: CX, y1: CY + CR, x2: CX, y2: BOT[1] }            // 217 → 292, len=75
-  const lftLine = { x1: CX - CR, y1: CY, x2: LFT[0] + LFT[2], y2: CY }  // 121 → 74, len=47
-  const rgtLine = { x1: CX + CR, y1: CY, x2: RGT[0], y2: CY }            // 179 → 226, len=47
+  const topLine = { x1: CX, y1: CY - CR, x2: CX, y2: TOP[1] + TOP[3] }
+  const botLine = { x1: CX, y1: CY + CR, x2: CX, y2: BOT[1] }
+  const lftLine = { x1: CX - CR, y1: CY, x2: LFT[0] + LFT[2], y2: CY }
+  const rgtLine = { x1: CX + CR, y1: CY, x2: RGT[0], y2: CY }
 
   const lineLen = (l) => Math.round(
     Math.sqrt(Math.pow(l.x2 - l.x1, 2) + Math.pow(l.y2 - l.y1, 2))
@@ -199,7 +189,7 @@ export default function HeroLearningPath({ scale = 1 }) {
           lineHeight: 1,
           textTransform: 'uppercase',
           letterSpacing: '0.10em',
-          color: 'rgba(255,255,255,0.20)',
+          color: '#94a3b8',
           marginBottom: 14,
         }}
       >
@@ -219,7 +209,7 @@ export default function HeroLearningPath({ scale = 1 }) {
             <motion.line
               key={`p${i}`}
               x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
-              stroke="rgba(0,198,189,0.22)"
+              stroke="rgba(0,198,189,0.40)"
               strokeWidth={1}
               strokeDasharray={l.len}
               initial={{ strokeDashoffset: l.len }}
@@ -228,7 +218,7 @@ export default function HeroLearningPath({ scale = 1 }) {
             />
           ))}
 
-          {/* Secondary lines — offset + blurred for depth/reflection */}
+          {/* Secondary lines — offset + blurred for depth */}
           {lines.map((l, i) => {
             const isV = l.x1 === l.x2
             const ox = isV ? 4 : 0
@@ -238,7 +228,7 @@ export default function HeroLearningPath({ scale = 1 }) {
                 key={`s${i}`}
                 x1={l.x1 + ox} y1={l.y1 + oy}
                 x2={l.x2 + ox} y2={l.y2 + oy}
-                stroke="rgba(0,198,189,0.22)"
+                stroke="rgba(0,198,189,0.18)"
                 strokeWidth={1.5}
                 strokeDasharray={l.len}
                 initial={{ strokeDashoffset: l.len }}
@@ -248,8 +238,6 @@ export default function HeroLearningPath({ scale = 1 }) {
               />
             )
           })}
-
-          {/* Dots: inputs flow toward core (inward), outputs flow away (outward) */}
 
           {/* Lesson → AI (left card right edge → core left) */}
           <TravelDot
@@ -292,11 +280,11 @@ export default function HeroLearningPath({ scale = 1 }) {
                 position: 'absolute',
                 width: size, height: size,
                 borderRadius: '50%',
-                border: '1px solid rgba(0,198,189,0.14)',
+                border: '1px solid rgba(0,198,189,0.16)',
                 left: '50%', top: '50%',
                 transform: 'translate(-50%, -50%)',
               }}
-              animate={{ opacity: [0.45, 0.07, 0.45], scale: [1, 1.14, 1] }}
+              animate={{ opacity: [0.40, 0.06, 0.40], scale: [1, 1.14, 1] }}
               transition={{ duration: 2.8 + i * 0.7, delay: i * 0.8, repeat: Infinity, ease: 'easeInOut' }}
             />
           ))}
@@ -309,14 +297,12 @@ export default function HeroLearningPath({ scale = 1 }) {
             style={{
               width: CR * 2, height: CR * 2,
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(0,198,189,0.18) 0%, rgba(0,198,189,0.04) 100%)',
-              border: '1.5px solid rgba(0,198,189,0.55)',
+              background: 'radial-gradient(circle, rgba(0,198,189,0.12) 0%, rgba(0,198,189,0.03) 100%)',
+              border: '1.5px solid rgba(0,198,189,0.45)',
               boxShadow: [
-                '0 0 32px rgba(0,198,189,0.28)',
-                '0 0 64px rgba(0,198,189,0.10)',
-                '0 12px 36px rgba(0,0,0,0.55)',
-                'inset 0 1px 0 rgba(255,255,255,0.08)',
-                'inset 0 -1px 0 rgba(0,0,0,0.35)',
+                '0 0 24px rgba(0,198,189,0.18)',
+                '0 0 48px rgba(0,198,189,0.07)',
+                '0 8px 24px rgba(0,0,0,0.08)',
               ].join(', '),
               display: 'flex',
               flexDirection: 'column',
@@ -330,7 +316,7 @@ export default function HeroLearningPath({ scale = 1 }) {
               fontFamily: 'Lexend',
               fontWeight: 700,
               fontSize: '0.52rem',
-              color: 'rgba(0,198,189,0.62)',
+              color: 'rgba(0,198,189,0.70)',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
             }}>AI</p>
@@ -378,7 +364,7 @@ export default function HeroLearningPath({ scale = 1 }) {
           fontFamily: 'Source Sans 3',
           fontSize: '0.60rem',
           lineHeight: 1,
-          color: 'rgba(255,255,255,0.14)',
+          color: '#94a3b8',
           marginTop: 14,
         }}
       >

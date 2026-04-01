@@ -8,12 +8,11 @@ function LessonPlayerMockup() {
       minHeight: 440,
       borderRadius: 16,
       overflow: 'hidden',
-      border: '1px solid rgba(0,198,189,0.13)',
-      background: '#070d1a',
+      border: '1px solid rgba(0,198,189,0.14)',
+      background: '#f8fafc',
       boxShadow: [
-        '0 0 40px rgba(0,198,189,0.07)',
-        '0 24px 64px rgba(0,0,0,0.55)',
-        'inset 0 1px 0 rgba(255,255,255,0.05)',
+        '0 4px 24px rgba(0,0,0,0.07)',
+        '0 16px 48px rgba(0,0,0,0.05)',
       ].join(', '),
       display: 'flex',
       flexDirection: 'column',
@@ -23,37 +22,31 @@ function LessonPlayerMockup() {
       {/* ── Video player area ─────────────────── */}
       <div style={{
         flex: '0 0 56%',
-        background: '#040810',
+        background: '#e2e8f0',
         position: 'relative',
-        borderBottom: '1px solid rgba(255,255,255,0.04)',
+        borderBottom: '1px solid rgba(0,0,0,0.07)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
       }}>
 
-        {/* Subtle scanline texture */}
-        <div style={{
-          position: 'absolute', inset: 0, pointerEvents: 'none',
-          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px)',
-        }} />
-
         {/* Ambient teal glow from center */}
         <div style={{
           position: 'absolute',
           width: 160, height: 160,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0,198,189,0.07) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(0,198,189,0.06) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
-        {/* Faint code/content lines in background */}
+        {/* Faint content lines in background */}
         <div style={{
           position: 'absolute', top: 18, left: 20,
-          display: 'flex', flexDirection: 'column', gap: 7, opacity: 0.20,
+          display: 'flex', flexDirection: 'column', gap: 7, opacity: 0.18,
         }}>
           {[72, 50, 62, 40, 55].map((w, i) => (
-            <div key={i} style={{ height: 5, width: `${w}%`, background: 'rgba(255,255,255,0.18)', borderRadius: 3 }} />
+            <div key={i} style={{ height: 5, width: `${w}%`, background: 'rgba(0,0,0,0.18)', borderRadius: 3 }} />
           ))}
         </div>
 
@@ -62,15 +55,15 @@ function LessonPlayerMockup() {
           animate={{
             boxShadow: [
               '0 0 0px rgba(0,198,189,0)',
-              '0 0 28px rgba(0,198,189,0.55)',
+              '0 0 20px rgba(0,198,189,0.40)',
               '0 0 0px rgba(0,198,189,0)',
             ],
           }}
           transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           style={{
             width: 54, height: 54, borderRadius: '50%',
-            background: 'rgba(0,198,189,0.12)',
-            border: '1.5px solid rgba(0,198,189,0.48)',
+            background: 'rgba(0,198,189,0.10)',
+            border: '1.5px solid rgba(0,198,189,0.40)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 1,
           }}
@@ -84,7 +77,7 @@ function LessonPlayerMockup() {
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
           padding: '24px 16px 12px',
-          background: 'linear-gradient(to top, rgba(4,8,16,0.95) 0%, transparent 100%)',
+          background: 'linear-gradient(to top, rgba(226,232,240,0.97) 0%, transparent 100%)',
         }}>
           <p style={{
             fontFamily: 'Source Sans 3', fontSize: '0.54rem',
@@ -94,37 +87,37 @@ function LessonPlayerMockup() {
           </p>
           <p style={{
             fontFamily: 'Lexend', fontSize: '0.84rem', fontWeight: 600,
-            color: 'rgba(255,255,255,0.90)', lineHeight: 1.28,
+            color: '#0f172a', lineHeight: 1.28,
           }}>
             Automatizare cu AI în fluxul tău de lucru
           </p>
 
           {/* Time bar */}
-          <div style={{ marginTop: 10, height: 2, background: 'rgba(255,255,255,0.07)', borderRadius: 2 }}>
+          <div style={{ marginTop: 10, height: 2, background: 'rgba(0,0,0,0.10)', borderRadius: 2 }}>
             <div style={{ width: '38%', height: '100%', background: '#00c6bd', borderRadius: 2 }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 5 }}>
-            <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.52rem', color: 'rgba(255,255,255,0.25)' }}>14:22</span>
-            <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.52rem', color: 'rgba(255,255,255,0.25)' }}>38:00</span>
+            <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.52rem', color: '#64748b' }}>14:22</span>
+            <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.52rem', color: '#64748b' }}>38:00</span>
           </div>
         </div>
       </div>
 
       {/* ── AI assistant chat ──────────────────── */}
-      <div style={{ flex: 1, padding: '13px 15px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+      <div style={{ flex: 1, padding: '13px 15px', display: 'flex', flexDirection: 'column', gap: 9, background: '#ffffff' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <motion.div
-            animate={{ boxShadow: ['0 0 0px rgba(0,198,189,0)', '0 0 8px rgba(0,198,189,0.55)', '0 0 0px rgba(0,198,189,0)'] }}
+            animate={{ boxShadow: ['0 0 0px rgba(0,198,189,0)', '0 0 7px rgba(0,198,189,0.40)', '0 0 0px rgba(0,198,189,0)'] }}
             transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
             style={{
               width: 18, height: 18, borderRadius: '50%',
-              background: 'rgba(0,198,189,0.10)', border: '1px solid rgba(0,198,189,0.28)',
+              background: 'rgba(0,198,189,0.08)', border: '1px solid rgba(0,198,189,0.24)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}
           >
             <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#00c6bd' }} />
           </motion.div>
-          <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.54rem', textTransform: 'uppercase', letterSpacing: '0.09em', color: 'rgba(0,198,189,0.50)' }}>
+          <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.54rem', textTransform: 'uppercase', letterSpacing: '0.09em', color: 'rgba(0,198,189,0.65)' }}>
             Asistent AI
           </span>
         </div>
@@ -132,12 +125,12 @@ function LessonPlayerMockup() {
         {/* User bubble */}
         <div style={{
           alignSelf: 'flex-end',
-          background: 'rgba(0,198,189,0.09)',
-          border: '1px solid rgba(0,198,189,0.20)',
+          background: 'rgba(0,198,189,0.08)',
+          border: '1px solid rgba(0,198,189,0.18)',
           borderRadius: '10px 10px 2px 10px',
           padding: '7px 11px', maxWidth: '82%',
         }}>
-          <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.60rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.5 }}>
+          <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.60rem', color: '#0f172a', lineHeight: 1.5 }}>
             Cum aplic asta în domeniul meu?
           </p>
         </div>
@@ -145,12 +138,12 @@ function LessonPlayerMockup() {
         {/* AI bubble */}
         <div style={{
           alignSelf: 'flex-start',
-          background: 'rgba(255,255,255,0.025)',
-          border: '1px solid rgba(255,255,255,0.07)',
+          background: '#f8fafc',
+          border: '1px solid rgba(0,0,0,0.07)',
           borderRadius: '2px 10px 10px 10px',
           padding: '7px 11px', maxWidth: '90%',
         }}>
-          <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.60rem', color: 'rgba(255,255,255,0.52)', lineHeight: 1.58 }}>
+          <p style={{ fontFamily: 'Source Sans 3', fontSize: '0.60rem', color: '#475569', lineHeight: 1.58 }}>
             Poți folosi ChatGPT pentru a automatiza rapoartele săptămânale. Iată un prompt specific pentru domeniul tău...
           </p>
         </div>
@@ -166,14 +159,13 @@ function PromptMockup() {
       flex: 1,
       borderRadius: 14,
       overflow: 'hidden',
-      border: '1px solid rgba(255,255,255,0.07)',
-      borderTopColor: 'rgba(255,255,255,0.10)',
-      borderLeftColor: 'rgba(0,198,189,0.14)',
-      background: '#070d1a',
+      border: '1px solid rgba(0,0,0,0.08)',
+      borderTopColor: 'rgba(0,198,189,0.14)',
+      borderLeftColor: 'rgba(0,198,189,0.12)',
+      background: '#ffffff',
       boxShadow: [
-        '0 0 24px rgba(0,198,189,0.05)',
-        '0 14px 36px rgba(0,0,0,0.48)',
-        'inset 0 1px 0 rgba(255,255,255,0.04)',
+        '0 4px 16px rgba(0,0,0,0.06)',
+        '0 10px 32px rgba(0,0,0,0.04)',
       ].join(', '),
       padding: '14px 15px',
       display: 'flex',
@@ -186,28 +178,28 @@ function PromptMockup() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
         <div style={{
           width: 22, height: 22, borderRadius: 6,
-          background: 'rgba(0,198,189,0.09)', border: '1px solid rgba(0,198,189,0.22)',
+          background: 'rgba(0,198,189,0.08)', border: '1px solid rgba(0,198,189,0.20)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
         }}>
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00c6bd" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
           </svg>
         </div>
-        <span style={{ fontFamily: 'Lexend', fontSize: '0.65rem', fontWeight: 600, color: 'rgba(255,255,255,0.72)' }}>
+        <span style={{ fontFamily: 'Lexend', fontSize: '0.65rem', fontWeight: 600, color: '#0f172a' }}>
           Prompt live
         </span>
       </div>
 
       {/* Prompt input */}
       <div style={{
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: '#f8fafc',
+        border: '1px solid rgba(0,0,0,0.08)',
         borderRadius: 8,
         padding: '9px 11px',
       }}>
         <p style={{
           fontFamily: 'Source Sans 3', fontSize: '0.60rem',
-          color: 'rgba(255,255,255,0.48)', lineHeight: 1.60, fontStyle: 'italic',
+          color: '#64748b', lineHeight: 1.60, fontStyle: 'italic',
         }}>
           „Scrie un email de follow-up profesional după o întâlnire de vânzare — ton cald, direct, cu next step clar."
         </p>
@@ -215,7 +207,7 @@ function PromptMockup() {
 
       {/* Arrow */}
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(0,198,189,0.38)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(0,198,189,0.50)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7"/>
         </svg>
       </div>
@@ -223,16 +215,16 @@ function PromptMockup() {
       {/* AI output */}
       <div style={{
         background: 'rgba(0,198,189,0.04)',
-        border: '1px solid rgba(0,198,189,0.12)',
+        border: '1px solid rgba(0,198,189,0.14)',
         borderRadius: 8,
         padding: '9px 11px',
         flex: 1,
       }}>
         <p style={{
           fontFamily: 'Source Sans 3', fontSize: '0.58rem',
-          color: 'rgba(255,255,255,0.42)', lineHeight: 1.68,
+          color: '#475569', lineHeight: 1.68,
         }}>
-          <span style={{ color: 'rgba(255,255,255,0.68)' }}>Subiect:</span> Mulțumesc pentru timpul acordat<br /><br />
+          <span style={{ color: '#0f172a' }}>Subiect:</span> Mulțumesc pentru timpul acordat<br /><br />
           Bună ziua, Andrei,<br />
           A fost o plăcere să discutăm despre nevoile echipei tale. Ca next step, propun...
         </p>
@@ -255,14 +247,13 @@ function ProgressMockup() {
       flex: 1,
       borderRadius: 14,
       overflow: 'hidden',
-      border: '1px solid rgba(255,255,255,0.07)',
-      borderTopColor: 'rgba(255,255,255,0.10)',
-      borderLeftColor: 'rgba(0,198,189,0.14)',
-      background: '#070d1a',
+      border: '1px solid rgba(0,0,0,0.08)',
+      borderTopColor: 'rgba(0,198,189,0.14)',
+      borderLeftColor: 'rgba(0,198,189,0.12)',
+      background: '#ffffff',
       boxShadow: [
-        '0 0 24px rgba(0,198,189,0.05)',
-        '0 14px 36px rgba(0,0,0,0.48)',
-        'inset 0 1px 0 rgba(255,255,255,0.04)',
+        '0 4px 16px rgba(0,0,0,0.06)',
+        '0 10px 32px rgba(0,0,0,0.04)',
       ].join(', '),
       padding: '14px 15px',
       display: 'flex',
@@ -273,7 +264,7 @@ function ProgressMockup() {
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontFamily: 'Lexend', fontSize: '0.65rem', fontWeight: 600, color: 'rgba(255,255,255,0.72)' }}>
+        <span style={{ fontFamily: 'Lexend', fontSize: '0.65rem', fontWeight: 600, color: '#0f172a' }}>
           Progresul tău
         </span>
         <span style={{ fontFamily: 'Source Sans 3', fontSize: '0.56rem', color: '#00c6bd' }}>
@@ -288,18 +279,18 @@ function ProgressMockup() {
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
               <span style={{
                 fontFamily: 'Source Sans 3', fontSize: '0.58rem',
-                color: m.done ? 'rgba(255,255,255,0.38)' : 'rgba(255,255,255,0.65)',
+                color: m.done ? '#94a3b8' : '#475569',
               }}>
                 {m.label}
               </span>
               <span style={{
                 fontFamily: 'Source Sans 3', fontSize: '0.55rem',
-                color: m.done ? 'rgba(0,198,189,0.65)' : 'rgba(255,255,255,0.32)',
+                color: m.done ? 'rgba(0,198,189,0.75)' : '#94a3b8',
               }}>
                 {m.pct}%
               </span>
             </div>
-            <div style={{ height: 3, background: 'rgba(255,255,255,0.06)', borderRadius: 2 }}>
+            <div style={{ height: 3, background: 'rgba(0,0,0,0.07)', borderRadius: 2 }}>
               <motion.div
                 initial={{ width: '0%' }}
                 whileInView={{ width: `${m.pct}%` }}
@@ -330,9 +321,9 @@ function ProgressMockup() {
             style={{
               fontFamily: 'Source Sans 3', fontSize: '0.54rem',
               padding: '3px 9px', borderRadius: 99,
-              background: 'rgba(0,198,189,0.08)',
-              border: '1px solid rgba(0,198,189,0.22)',
-              color: 'rgba(0,198,189,0.72)',
+              background: 'rgba(0,198,189,0.07)',
+              border: '1px solid rgba(0,198,189,0.20)',
+              color: '#00a89f',
               letterSpacing: '0.02em',
             }}
           >
@@ -347,7 +338,7 @@ function ProgressMockup() {
 /* ── Main section ────────────────────────────────── */
 export default function VisualSection() {
   return (
-    <section className="relative z-10 py-20 md:py-24 px-6 md:px-12 lg:px-20">
+    <section className="relative z-10 py-20 md:py-24 px-6 md:px-12 lg:px-20 bg-white">
       <div className="max-w-7xl mx-auto">
 
         <div className="section-divider mb-14" />
@@ -363,7 +354,7 @@ export default function VisualSection() {
         >
           <p className="overline mb-4">Cum arată platforma</p>
           <h2
-            className="font-heading font-bold text-white mb-4"
+            className="font-heading font-bold text-[#0f172a] mb-4"
             style={{
               fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)',
               lineHeight: 1.14,
@@ -371,13 +362,13 @@ export default function VisualSection() {
             }}
           >
             Cum arată învățarea pe{' '}
-            <span className="text-teal" style={{ textShadow: '0 0 24px rgba(0,198,189,0.28)' }}>
+            <span className="text-teal">
               RestartSchool
             </span>
           </h2>
           <p
             className="font-body"
-            style={{ fontSize: '0.98rem', lineHeight: 1.72, color: 'rgba(255,255,255,0.42)' }}
+            style={{ fontSize: '0.98rem', lineHeight: 1.72, color: '#475569' }}
           >
             Lecții practice, exemple reale și instrumente AI aplicate direct în muncă.
           </p>

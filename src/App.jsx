@@ -8,13 +8,13 @@ import Footer   from './components/Footer'
 
 export default function App() {
   return (
-    <div className="relative min-h-screen font-body">
+    <div className="relative min-h-screen font-body bg-white">
 
-      {/* Atmospheric top glow — gives page depth without decoration */}
+      {/* Atmospheric top glow — subtle teal hint at the very top */}
       <div
         className="fixed pointer-events-none inset-0"
         style={{
-          background: 'radial-gradient(ellipse 100% 50% at 50% -10%, rgba(0,198,189,0.055) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse 80% 40% at 50% -5%, rgba(0,198,189,0.04) 0%, transparent 60%)',
           zIndex: 0,
         }}
         aria-hidden="true"

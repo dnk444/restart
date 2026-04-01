@@ -8,6 +8,11 @@ export default {
         brand: '#21304c',
         teal:  '#00c6bd',
         red:   '#ff5757',
+        // Light theme neutrals
+        ink:   '#0f172a',
+        muted: '#475569',
+        soft:  '#94a3b8',
+        surface: '#f8fafc',
       },
       fontFamily: {
         heading: ['Lexend', 'sans-serif'],

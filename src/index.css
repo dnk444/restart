@@ -3,12 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; color-scheme: dark; }
+  html { scroll-behavior: smooth; color-scheme: light; }
 
   body {
-    background-color: #080f1c;
-    background-image: radial-gradient(rgba(255,255,255,0.030) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background-color: #ffffff;
     font-family: 'Source Sans 3', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -20,9 +18,9 @@
   * { box-sizing: border-box; }
 
   ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: #080f1c; }
-  ::-webkit-scrollbar-thumb { background: rgba(0,198,189,0.20); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(0,198,189,0.36); }
+  ::-webkit-scrollbar-track { background: #f8fafc; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,198,189,0.28); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,198,189,0.48); }
 }
 
 @layer utilities {
@@ -35,8 +33,8 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255,255,255,0.07) 20%,
-      rgba(255,255,255,0.07) 80%,
+      rgba(0,0,0,0.08) 20%,
+      rgba(0,0,0,0.08) 80%,
       transparent 100%
     );
   }
@@ -48,45 +46,41 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.11em;
-    color: rgba(255,255,255,0.32);
+    color: #94a3b8;
   }
 
-  /* Premium dark surface — hero panels / node cards */
+  /* Premium light surface — hero panels / node cards */
   .premium-surface {
-    background: linear-gradient(145deg, #0e1b2e 0%, #091020 100%);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-top-color: rgba(255, 255, 255, 0.10);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-top-color: rgba(0, 0, 0, 0.05);
     border-left-color: rgba(0, 198, 189, 0.18);
     box-shadow:
-      0 0 18px rgba(0, 198, 189, 0.06),
-      0 10px 32px rgba(0, 0, 0, 0.50),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+      0 2px 8px rgba(0, 0, 0, 0.05),
+      0 8px 24px rgba(0, 0, 0, 0.04);
   }
 
   /* Teal-accented variant (output / active nodes) */
   .premium-surface-teal {
-    background: linear-gradient(145deg, rgba(0, 198, 189, 0.10) 0%, #091020 100%);
-    border: 1px solid rgba(0, 198, 189, 0.18);
-    border-top-color: rgba(0, 198, 189, 0.22);
+    background: linear-gradient(145deg, rgba(0, 198, 189, 0.06) 0%, #ffffff 100%);
+    border: 1px solid rgba(0, 198, 189, 0.22);
+    border-top-color: rgba(0, 198, 189, 0.28);
     border-left-color: rgba(0, 198, 189, 0.38);
     box-shadow:
-      0 0 22px rgba(0, 198, 189, 0.10),
-      0 10px 32px rgba(0, 0, 0, 0.50),
-      inset 0 1px 0 rgba(0, 198, 189, 0.12),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+      0 0 16px rgba(0, 198, 189, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.05);
   }
 
   /* Unified surface card */
   .surface {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.06);
     border-radius: 16px;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .surface:hover {
-    border-color: rgba(255,255,255,0.10);
-    background: rgba(255,255,255,0.038);
+    border-color: rgba(0,0,0,0.10);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
   }
 }
 

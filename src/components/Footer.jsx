@@ -4,7 +4,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative z-10 py-10 px-6 md:px-12 lg:px-20">
+    <footer className="relative z-10 py-10 px-6 md:px-12 lg:px-20 bg-white">
       <div className="max-w-7xl mx-auto">
 
         <div className="section-divider mb-10" />
@@ -19,7 +19,7 @@ export default function Footer() {
           {/* Tagline */}
           <p
             className="font-body text-[0.73rem] text-center"
-            style={{ color: 'rgba(255,255,255,0.18)' }}
+            style={{ color: '#94a3b8' }}
           >
             Platformă educațională pentru AI aplicat · lansare în curând
           </p>
@@ -27,7 +27,7 @@ export default function Footer() {
           {/* Copyright */}
           <p
             className="font-body text-[0.73rem] whitespace-nowrap"
-            style={{ color: 'rgba(255,255,255,0.16)' }}
+            style={{ color: '#94a3b8' }}
           >
             &copy; {year} RestartSchool
           </p>

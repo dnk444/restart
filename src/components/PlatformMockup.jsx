@@ -25,11 +25,10 @@ export default function PlatformMockup() {
       style={{
         borderRadius: 16,
         overflow: 'hidden',
-        border: '1px solid rgba(0,198,189,0.14)',
+        border: '1px solid rgba(0,0,0,0.09)',
         boxShadow: [
-          '0 0 50px rgba(0,198,189,0.07)',
-          '0 32px 72px rgba(0,0,0,0.58)',
-          'inset 0 1px 0 rgba(255,255,255,0.05)',
+          '0 4px 24px rgba(0,0,0,0.07)',
+          '0 16px 48px rgba(0,0,0,0.06)',
         ].join(', '),
         userSelect: 'none',
       }}
@@ -38,8 +37,8 @@ export default function PlatformMockup() {
       {/* ── Browser chrome ─────────────────────────── */}
       <div style={{
         height: 36,
-        background: '#070d1a',
-        borderBottom: '1px solid rgba(255,255,255,0.05)',
+        background: '#f1f5f9',
+        borderBottom: '1px solid rgba(0,0,0,0.08)',
         display: 'flex',
         alignItems: 'center',
         paddingLeft: 14,
@@ -48,18 +47,18 @@ export default function PlatformMockup() {
       }}>
         {/* Traffic lights */}
         <div style={{ width: 9, height: 9, borderRadius: '50%', background: '#ff5757', opacity: 0.85, flexShrink: 0 }} />
-        <div style={{ width: 9, height: 9, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', flexShrink: 0 }} />
-        <div style={{ width: 9, height: 9, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', flexShrink: 0 }} />
+        <div style={{ width: 9, height: 9, borderRadius: '50%', background: 'rgba(0,0,0,0.15)', flexShrink: 0 }} />
+        <div style={{ width: 9, height: 9, borderRadius: '50%', background: 'rgba(0,0,0,0.10)', flexShrink: 0 }} />
 
         {/* URL bar */}
         <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
           <div style={{
             padding: '3px 16px',
             borderRadius: 5,
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            background: '#ffffff',
+            border: '1px solid rgba(0,0,0,0.09)',
             fontSize: '0.59rem',
-            color: 'rgba(255,255,255,0.25)',
+            color: '#94a3b8',
             fontFamily: 'Source Sans 3',
             letterSpacing: '0.02em',
           }}>
@@ -74,8 +73,8 @@ export default function PlatformMockup() {
         {/* Left sidebar — module list */}
         <div style={{
           width: 130,
-          background: '#070d1a',
-          borderRight: '1px solid rgba(255,255,255,0.05)',
+          background: '#f8fafc',
+          borderRight: '1px solid rgba(0,0,0,0.07)',
           paddingTop: 14,
           flexShrink: 0,
         }}>
@@ -84,7 +83,7 @@ export default function PlatformMockup() {
             fontSize: '0.55rem',
             textTransform: 'uppercase',
             letterSpacing: '0.10em',
-            color: 'rgba(255,255,255,0.22)',
+            color: '#94a3b8',
             padding: '0 13px',
             marginBottom: 10,
           }}>
@@ -111,11 +110,11 @@ export default function PlatformMockup() {
                 background: m.done
                   ? '#00c6bd'
                   : m.active
-                    ? 'rgba(0,198,189,0.14)'
-                    : 'rgba(255,255,255,0.06)',
+                    ? 'rgba(0,198,189,0.12)'
+                    : 'rgba(0,0,0,0.06)',
                 border: m.done
                   ? 'none'
-                  : `1px solid ${m.active ? 'rgba(0,198,189,0.42)' : 'rgba(255,255,255,0.11)'}`,
+                  : `1px solid ${m.active ? 'rgba(0,198,189,0.40)' : 'rgba(0,0,0,0.12)'}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -131,10 +130,10 @@ export default function PlatformMockup() {
                 fontSize: '0.63rem',
                 fontWeight: m.active ? 600 : 400,
                 color: m.done
-                  ? 'rgba(255,255,255,0.38)'
+                  ? '#94a3b8'
                   : m.active
-                    ? '#fff'
-                    : 'rgba(255,255,255,0.28)',
+                    ? '#0f172a'
+                    : '#94a3b8',
                 lineHeight: 1.2,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -150,7 +149,7 @@ export default function PlatformMockup() {
         <div style={{
           flex: 1,
           padding: '16px 18px',
-          background: '#091120',
+          background: '#ffffff',
           overflow: 'hidden',
         }}>
 
@@ -163,11 +162,11 @@ export default function PlatformMockup() {
               textTransform: 'uppercase',
               letterSpacing: '0.07em',
             }}>Modul 3</span>
-            <span style={{ color: 'rgba(255,255,255,0.18)', fontSize: '0.55rem' }}>›</span>
+            <span style={{ color: '#94a3b8', fontSize: '0.55rem' }}>›</span>
             <span style={{
               fontFamily: 'Source Sans 3',
               fontSize: '0.57rem',
-              color: 'rgba(255,255,255,0.28)',
+              color: '#64748b',
             }}>Lecția 2 din 6</span>
           </div>
 
@@ -176,7 +175,7 @@ export default function PlatformMockup() {
             fontFamily: 'Lexend',
             fontSize: '0.85rem',
             fontWeight: 700,
-            color: '#fff',
+            color: '#0f172a',
             letterSpacing: '-0.02em',
             lineHeight: 1.28,
             marginBottom: 14,
@@ -194,7 +193,7 @@ export default function PlatformMockup() {
               <span style={{
                 fontFamily: 'Source Sans 3',
                 fontSize: '0.56rem',
-                color: 'rgba(255,255,255,0.28)',
+                color: '#64748b',
               }}>Progres modul</span>
               <span style={{
                 fontFamily: 'Lexend',
@@ -206,7 +205,7 @@ export default function PlatformMockup() {
             <div style={{
               height: 3,
               borderRadius: 2,
-              background: 'rgba(255,255,255,0.06)',
+              background: 'rgba(0,0,0,0.07)',
             }}>
               <motion.div
                 initial={{ width: '0%' }}
@@ -215,7 +214,7 @@ export default function PlatformMockup() {
                 transition={{ duration: 1.4, delay: 0.7, ease: 'easeOut' }}
                 style={{
                   height: '100%',
-                  background: 'linear-gradient(90deg, #00c6bd 0%, rgba(0,198,189,0.60) 100%)',
+                  background: 'linear-gradient(90deg, #00c6bd 0%, rgba(0,198,189,0.65) 100%)',
                   borderRadius: 2,
                 }}
               />
@@ -224,8 +223,8 @@ export default function PlatformMockup() {
 
           {/* Lesson card */}
           <div style={{
-            background: 'rgba(255,255,255,0.025)',
-            border: '1px solid rgba(255,255,255,0.07)',
+            background: '#f8fafc',
+            border: '1px solid rgba(0,0,0,0.07)',
             borderRadius: 8,
             padding: '10px 12px',
             marginBottom: 14,
@@ -254,7 +253,7 @@ export default function PlatformMockup() {
                 fontFamily: 'Lexend',
                 fontSize: '0.64rem',
                 fontWeight: 600,
-                color: 'rgba(255,255,255,0.82)',
+                color: '#0f172a',
                 marginBottom: 3,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -265,7 +264,7 @@ export default function PlatformMockup() {
               <p style={{
                 fontFamily: 'Source Sans 3',
                 fontSize: '0.55rem',
-                color: 'rgba(255,255,255,0.28)',
+                color: '#64748b',
               }}>
                 18 min · Nivel mediu
               </p>
@@ -285,10 +284,10 @@ export default function PlatformMockup() {
               fontFamily: 'Lexend',
               fontSize: '0.63rem',
               fontWeight: 600,
-              color: '#080f1c',
+              color: '#ffffff',
             }}>Continuă lecția</span>
             <svg width="9" height="9" viewBox="0 0 24 24" fill="none"
-              stroke="#080f1c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </div>
@@ -298,19 +297,19 @@ export default function PlatformMockup() {
 
       {/* ── AI assistant bar ──────────────────── */}
       <div style={{
-        borderTop: '1px solid rgba(255,255,255,0.04)',
+        borderTop: '1px solid rgba(0,0,0,0.07)',
         padding: '9px 16px',
         display: 'flex',
         alignItems: 'center',
         gap: 10,
-        background: 'rgba(0,198,189,0.022)',
+        background: 'rgba(0,198,189,0.04)',
       }}>
         <motion.div
           style={{
             width: 22, height: 22,
             borderRadius: '50%',
-            background: 'rgba(0,198,189,0.11)',
-            border: '1px solid rgba(0,198,189,0.22)',
+            background: 'rgba(0,198,189,0.10)',
+            border: '1px solid rgba(0,198,189,0.24)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -319,7 +318,7 @@ export default function PlatformMockup() {
           animate={{
             boxShadow: [
               '0 0 0px rgba(0,198,189,0)',
-              '0 0 9px rgba(0,198,189,0.55)',
+              '0 0 8px rgba(0,198,189,0.40)',
               '0 0 0px rgba(0,198,189,0)',
             ],
           }}
@@ -331,7 +330,7 @@ export default function PlatformMockup() {
         <span style={{
           fontFamily: 'Source Sans 3',
           fontSize: '0.61rem',
-          color: 'rgba(255,255,255,0.33)',
+          color: '#64748b',
           fontStyle: 'italic',
         }}>
           "Cum aplic asta în domeniul meu?" — Întreabă AI-ul oricând
