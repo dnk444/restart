@@ -1,5 +1,14 @@
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  HoverSlider,
+  HoverSliderConsumer,
+  HoverSliderImage,
+  HoverSliderImageWrap,
+  TextStaggerHover,
+} from './ui/animated-slideshow'
 
+// Same 4 benefits as before — content preserved verbatim, just enriched with
+// an image per benefit (used by the new hover-slider visual).
 const BENEFITS = [
   {
     icon: (
@@ -9,6 +18,7 @@ const BENEFITS = [
     ),
     title: 'Reduci munca manuală',
     desc:  'Identifici și elimini sarcinile repetitive cu instrumente AI aplicate direct în fluxul tău de lucru.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
   },
   {
     icon: (
@@ -19,6 +29,7 @@ const BENEFITS = [
     ),
     title: 'Aplici AI în domeniul tău',
     desc:  'Conținut specific pentru industria ta, nu cursuri generice. Fiecare exemplu vine din realitatea ta profesională.',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1600&auto=format&fit=crop',
   },
   {
     icon: (
@@ -28,6 +39,7 @@ const BENEFITS = [
     ),
     title: 'Devii mai eficient',
     desc:  'Ore recuperate zilnic prin procese mai rapide și mai inteligente, cu impact direct asupra rezultatelor.',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop',
   },
   {
     icon: (
@@ -39,6 +51,7 @@ const BENEFITS = [
     ),
     title: 'Îți crești competitivitatea',
     desc:  'Profesioniștii care adoptă AI acum câștigă un avantaj real și durabil față de cei care amână.',
+    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1600&auto=format&fit=crop',
   },
 ]
 
@@ -49,13 +62,13 @@ export default function Benefits() {
 
         <div className="section-divider mb-14" />
 
-        {/* Header */}
+        {/* Header — identical content to before */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12"
+          className="mb-14"
         >
           <p className="overline mb-4">Beneficii</p>
           <h2
@@ -71,47 +84,89 @@ export default function Benefits() {
           </h2>
         </motion.div>
 
-        {/* Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {BENEFITS.map((b, i) => (
-            <motion.div
-              key={b.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -1 }}
-              className="surface flex flex-col gap-5 px-5 py-6 cursor-default"
-              style={{ borderRadius: '16px' }}
-            >
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{
-                  background: 'rgba(0,198,189,0.08)',
-                  border: '1px solid rgba(0,198,189,0.14)',
-                  color: '#00c6bd',
-                }}
-              >
-                {b.icon}
-              </div>
+        {/* Hover-slider replaces the static 4-card grid.
+            Titles read top-down on the left; image + description for the
+            currently-hovered benefit appears on the right. All benefit copy
+            is preserved (title + desc + icon). */}
+        <HoverSlider className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-16 items-center">
 
-              <div>
-                <h3
-                  className="font-heading font-semibold text-[#0f172a] mb-2"
-                  style={{ fontSize: '0.92rem', letterSpacing: '-0.015em', lineHeight: 1.35 }}
-                >
-                  {b.title}
-                </h3>
-                <p
-                  className="font-body"
-                  style={{ fontSize: '0.85rem', lineHeight: 1.70, color: '#475569' }}
-                >
-                  {b.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+          {/* ── Left: hover-stagger benefit titles + active description ── */}
+          <div>
+            <ul className="flex flex-col gap-3 md:gap-4">
+              {BENEFITS.map((b, i) => (
+                <li key={b.title} className="flex items-center">
+                  <TextStaggerHover
+                    index={i}
+                    text={b.title}
+                    className="cursor-pointer font-heading font-bold text-[#0f172a] tracking-tighter"
+                    style={{
+                      fontSize: 'clamp(1.55rem, 3vw, 2.4rem)',
+                      lineHeight: 1.12,
+                      letterSpacing: '-0.025em',
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+
+            {/* Active benefit description — preserves the original `desc` field */}
+            <HoverSliderConsumer>
+              {(activeIndex) => (
+                <div className="mt-8 min-h-[88px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeIndex}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex items-start gap-4"
+                    >
+                      <div
+                        className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{
+                          background: 'rgba(0,198,189,0.08)',
+                          border: '1px solid rgba(0,198,189,0.14)',
+                          color: '#00c6bd',
+                        }}
+                      >
+                        {BENEFITS[activeIndex].icon}
+                      </div>
+                      <p
+                        className="font-body"
+                        style={{
+                          fontSize: '0.96rem',
+                          lineHeight: 1.72,
+                          color: '#475569',
+                          maxWidth: '440px',
+                        }}
+                      >
+                        {BENEFITS[activeIndex].desc}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              )}
+            </HoverSliderConsumer>
+          </div>
+
+          {/* ── Right: image preview that swaps via clip-path on hover ── */}
+          <HoverSliderImageWrap className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] w-full max-w-[520px] mx-auto rounded-[26px] overflow-hidden border border-black/[0.06] shadow-[0_18px_60px_rgba(0,0,0,0.10)]">
+            {BENEFITS.map((b, i) => (
+              <HoverSliderImage
+                key={b.title}
+                index={i}
+                imageUrl={b.image}
+                src={b.image}
+                alt={b.title}
+                className="size-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            ))}
+          </HoverSliderImageWrap>
+
+        </HoverSlider>
 
       </div>
     </section>
